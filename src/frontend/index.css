@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   FONTS — self-hosted variable fonts from /assets/fonts/
+   ───────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — OKLCH color system (L C H raw values)
+   Palette:
+     Primary  — deep medical teal:  oklch(0.38 0.13 195)
+     Secondary — soft sky blue:     oklch(0.55 0.12 215)
+     Accent   — clean emerald:      oklch(0.60 0.15 155)
+     Surface  — crisp white-grey:   oklch(0.98 0.01 210)
+   ───────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Core surfaces */
+    --background: 0.975 0.005 210;
+    --foreground: 0.15 0.025 220;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.025 220;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.025 220;
+
+    /* Primary — deep teal */
+    --primary: 0.38 0.13 195;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary — light sky */
+    --secondary: 0.93 0.03 215;
+    --secondary-foreground: 0.28 0.08 215;
+
+    /* Muted */
+    --muted: 0.94 0.01 210;
+    --muted-foreground: 0.50 0.02 220;
+
+    /* Accent — emerald green */
+    --accent: 0.92 0.04 155;
+    --accent-foreground: 0.25 0.09 155;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders / inputs */
+    --border: 0.88 0.02 210;
+    --input: 0.88 0.02 210;
+    --ring: 0.38 0.13 195;
+
+    /* Brand teal for custom uses */
+    --brand-teal: 0.38 0.13 195;
+    --brand-teal-light: 0.75 0.10 195;
+    --brand-teal-muted: 0.90 0.04 195;
+    --brand-green: 0.55 0.14 155;
+    --brand-green-light: 0.88 0.06 155;
+
+    /* Charts */
+    --chart-1: 0.38 0.13 195;
+    --chart-2: 0.55 0.14 155;
+    --chart-3: 0.50 0.12 240;
+    --chart-4: 0.65 0.15 60;
+    --chart-5: 0.60 0.18 30;
+
+    /* Sidebar */
+    --sidebar: 0.98 0.005 210;
+    --sidebar-foreground: 0.15 0.025 220;
+    --sidebar-primary: 0.38 0.13 195;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.93 0.03 215;
+    --sidebar-accent-foreground: 0.28 0.08 215;
+    --sidebar-border: 0.88 0.02 210;
+    --sidebar-ring: 0.38 0.13 195;
+  }
+
+  .dark {
+    --background: 0.13 0.02 220;
+    --foreground: 0.97 0.01 210;
+    --card: 0.18 0.025 220;
+    --card-foreground: 0.97 0.01 210;
+    --popover: 0.20 0.025 220;
+    --popover-foreground: 0.97 0.01 210;
+    --primary: 0.65 0.14 195;
+    --primary-foreground: 0.12 0.02 220;
+    --secondary: 0.25 0.04 220;
+    --secondary-foreground: 0.90 0.02 210;
+    --muted: 0.22 0.03 220;
+    --muted-foreground: 0.60 0.02 210;
+    --accent: 0.28 0.06 155;
+    --accent-foreground: 0.90 0.04 155;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.65 0.14 195;
+    --sidebar: 0.18 0.025 220;
+    --sidebar-foreground: 0.97 0.01 210;
+    --sidebar-primary: 0.65 0.14 195;
+    --sidebar-primary-foreground: 0.12 0.02 220;
+    --sidebar-accent: 0.25 0.04 220;
+    --sidebar-accent-foreground: 0.90 0.02 210;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.65 0.14 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CUSTOM UTILITY CLASSES
+   ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-brand-teal {
+    color: oklch(var(--brand-teal));
+  }
+
+  .bg-brand-teal {
+    background-color: oklch(var(--brand-teal));
+  }
+
+  .bg-brand-teal-light {
+    background-color: oklch(var(--brand-teal-light));
+  }
+
+  .bg-brand-teal-muted {
+    background-color: oklch(var(--brand-teal-muted));
+  }
+
+  .text-brand-green {
+    color: oklch(var(--brand-green));
+  }
+
+  .bg-brand-green-light {
+    background-color: oklch(var(--brand-green-light));
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.38 0.13 195 / 0.92) 0%,
+      oklch(0.30 0.10 215 / 0.88) 50%,
+      oklch(0.45 0.12 165 / 0.85) 100%
+    );
+  }
+
+  .section-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(0.975 0.005 210) 0%,
+      oklch(0.95 0.015 210) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-lg;
+  }
+
+  .medicine-card-img {
+    @apply w-full h-48 object-cover;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLBAR STYLING
+   ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--brand-teal-light));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--brand-teal));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FOCUS VISIBLE RING
+   ───────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+}
